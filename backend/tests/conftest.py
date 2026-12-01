@@ -10,6 +10,7 @@ from app.models.supplier import Supplier
 from app.models.batch import CoalBatch
 from app.models.test import QualityTest
 from app.models.alert import QualityAlert
+from app.models.sample import CoalSample, SampleCustodyEvent  # noqa: F401
 
 TEST_DATABASE_URL = "sqlite:///:memory:"
 

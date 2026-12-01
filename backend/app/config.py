@@ -48,6 +48,11 @@ class Settings(BaseSettings):
     INTEGRATION_SECRET: str = "coal-integration-shared-secret"
     QUALITY_SOURCE_INSTANCE: str = ""  # 部署方配置的稳定实例身份；留空禁止导出
 
+    # 跨仓只读引用：设备点检系统（核查采制样设备当时检定状态）
+    EQUIPMENT_INSPECTION_URL: str = ""
+    EQUIPMENT_READ_TOKEN: str = ""
+    EQUIPMENT_SOURCE_INSTANCE: str = ""
+
     model_config = {"env_file": ".env", "case_sensitive": True}
 
 

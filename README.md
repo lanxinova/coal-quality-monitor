@@ -158,3 +158,10 @@ coal-quality-monitor/
 化验创建/修改可显式提供 `calorific_value_unit`（kcal/kg 或 MJ/kg）和 `measurement_bases`；库内统一 kcal/kg，各列沿用 ar/ad/d 既定基准，单位换算仅作用于本次提交热值。项目宽范围保护为热值 0–10000 kcal/kg、百分数 0–100。缺省/null 与数值零含义不同。
 
 批次详情和评估返回 `assessment`：港口/入厂净热值、灰分、全硫、全水四项非空才完整。缺项不代表合格，已知质量/运输预警仍保持。详情页仅在六项齐全时显示雷达，合同标签按原始数值比较。设计和实际发布台账见 [口径说明](docs/specs/2026-10-11-measurement-contract.md) 与 [执行计划](docs/plans/2026-10-11-measurement-contract.md)。
+
+### 采制样交接链与设备检定快照（PP-132）
+
+操作员可通过 `POST /api/samples`、`POST /api/samples/{id}/preparation`、`POST /api/samples/{id}/handover` 按 `SAMPLING → PREPARATION → HANDOVER` 顺序登记样品流转，并在完成交接后通过 `POST /api/samples/{id}/bind-test` 绑定同批次化验记录。
+
+- 配置 `EQUIPMENT_INSPECTION_URL`、`EQUIPMENT_READ_TOKEN` 与 `EQUIPMENT_SOURCE_INSTANCE` 时，各环节按采样/操作 UTC 日期拉取设备点检系统的检定状态（`OK` / `DUE_SOON` / `OVERDUE`）并冻结快照；未配置、设备无检定计划或上游离线时保持 `UNKNOWN`，不推断为合格。
+- 相同阶段请求支持幂等重放，同阶段篡改接样人/铅封/时间返回 `409`；历史无样品链批次的 `sample_chains` 返回空列表。

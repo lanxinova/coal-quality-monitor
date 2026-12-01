@@ -14,9 +14,10 @@ from app.models.supplier import Supplier
 from app.models.batch import CoalBatch
 from app.models.test import QualityTest
 from app.models.alert import QualityAlert
+from app.models.sample import CoalSample, SampleCustodyEvent  # noqa: F401
 from app.database import Base
 
-from app.api import auth, batches, tests, alerts, suppliers, dashboard, export, ws, integration
+from app.api import auth, batches, tests, alerts, suppliers, dashboard, export, ws, integration, samples
 
 
 def _create_default_admin(db) -> None:
@@ -84,6 +85,7 @@ app.include_router(dashboard.router)
 app.include_router(export.router)
 app.include_router(ws.router)
 app.include_router(integration.router)
+app.include_router(samples.router)
 
 
 # ── 健康检查 ──────────────────────────────────────────────────────────────────

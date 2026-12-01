@@ -10,9 +10,11 @@ from app.api.deps import get_db, get_current_user, require_operator
 from app.models.batch import CoalBatch, BatchStatus
 from app.models.test import QualityTest, TestType
 from app.models.alert import QualityAlert
+from app.models.sample import CoalSample
 from app.models.supplier import Supplier
 from app.models.user import User
 from app.services.quality_engine import QualityEngine
+from app.services.sample_custody import serialize_sample
 from app.services.measurements import HeatMeasurement, PercentMeasurement, measurement_metadata, assessment, safe_rate
 from app.utils.helpers import api_response, paginate_response
 
@@ -241,6 +243,14 @@ def get_batch(
     data["comparison"] = _build_comparison(port_test, factory_test)
     data["assessment"] = assessment(batch.tests)
     data["alerts"] = [_alert_to_dict(a) for a in batch.alerts]
+    samples = (
+        db.query(CoalSample)
+        .options(joinedload(CoalSample.events))
+        .filter(CoalSample.batch_id == batch_id)
+        .order_by(CoalSample.id)
+        .all()
+    )
+    data["sample_chains"] = [serialize_sample(s) for s in samples]
     return api_response(data=data)
 
 
