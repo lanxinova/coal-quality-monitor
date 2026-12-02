@@ -53,6 +53,7 @@ export default function AppLayout() {
   useAlertWebSocket({ onNewAlert: handleNewAlert })
 
   const menuItems = [
+    { key: '/evidence-export', label: '化验依据导出' },
     {
       key: '/',
       icon: <DashboardOutlined />,
