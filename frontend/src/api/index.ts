@@ -42,7 +42,7 @@ export const authApi = {
   login: (username: string, password: string) =>
     http.post<ApiResponse<{ access_token: string; token_type: string; username: string; role: string }>>(
       '/auth/login',
-      { username, password },
+      new URLSearchParams({ username, password }),
     ),
 }
 
@@ -195,4 +195,12 @@ export const exportApi = {
     })
     triggerDownload(res.data as Blob, `预警数据_${Date.now()}.csv`)
   },
+}
+
+export async function exportMeasurement(id: number, offset: number, evidence: string) {
+  const response = await http.post(`/tests/${id}/energy-measurement`, {
+    offset_minutes: offset,
+    time_evidence: evidence,
+  })
+  return response.data.data
 }

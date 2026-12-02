@@ -1,3 +1,4 @@
+import EvidenceExport from './pages/EvidenceExport'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ConfigProvider, App as AntApp } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
@@ -36,6 +37,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             >
+              <Route path="evidence-export" element={<EvidenceExport />} />
               <Route index element={<Dashboard />} />
               <Route path="batches" element={<BatchList />} />
               <Route path="batches/:id" element={<BatchDetail />} />
